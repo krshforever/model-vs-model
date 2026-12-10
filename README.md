@@ -33,13 +33,51 @@ Invent a futuristic shoe brand selling shoes of ~2047 (self-lacing, levitating, 
 
 ## Screenshots
 
+Captured from the finished sites: hero, shop floor, quick-view, cart/bag and the AI agent mid-conversation.
+
 ### Muse Ember — ORBITSTRIDE 2047 (agent: Nova)
 
-![ORBITSTRIDE 2047 hero — Shoes that think ahead of you, with Nova in the corner](docs/screenshots/orbitstride-2047.jpg)
+Hero:
+
+![ORBITSTRIDE 2047 hero — Shoes that think ahead of you, with Nova](docs/screenshots/orbitstride-2047.jpg)
+
+Shop — 14 pairs, filters, search, sort:
+
+![ORBITSTRIDE shop — Pick your future, 14 of 14 shoes](docs/screenshots/orbitstride-shop.jpg)
+
+Quick-view — recolour, required size, tech specs:
+
+![ORBITSTRIDE quick-view — AEROLACE X1 with size selector and tech specs](docs/screenshots/orbitstride-quick-view.jpg)
+
+Cart — free-shipping bar, qty, Nova reacting:
+
+![ORBITSTRIDE cart — AEROLACE X1 US 9 in the cart, free shipping unlocked](docs/screenshots/orbitstride-cart.jpg)
+
+Agent — Nova filters the shop to Runners and recommends in-chat:
+
+![Nova chat — runners recommended in-chat, shop filtered to 4 of 14](docs/screenshots/orbitstride-agent.jpg)
 
 ### DeepSeek — KINETIQ (agent: Pip)
 
-![KINETIQ hero — Shoes that wake up with you, with Pip in the corner](docs/screenshots/kinetiq.jpg)
+Hero:
+
+![KINETIQ hero — Shoes that wake up with you, with Pip](docs/screenshots/kinetiq.jpg)
+
+Shop floor — 14 pairs, categories, live stock:
+
+![KINETIQ shop floor — Pick a pair, 14 pairs on the floor](docs/screenshots/kinetiq-shop.jpg)
+
+Quick-view — colourways, AI-Fit sizes, specs:
+
+![KINETIQ quick-view — Aero Loop 01 with colourways and size grid](docs/screenshots/kinetiq-quick-view.jpg)
+
+Bag — free orbital shipping, qty steppers:
+
+![KINETIQ bag — Your bag with items, subtotal and checkout](docs/screenshots/kinetiq-cart.jpg)
+
+Agent — Pip recommends pairs in-chat with View/Add:
+
+![Pip chat — Gravity Well and Luna Tread recommended in-chat](docs/screenshots/kinetiq-agent.jpg)
 
 ## Run both (side by side)
 
