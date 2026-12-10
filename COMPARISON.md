@@ -1,92 +1,34 @@
-# Comparison — multiple models, multiple dimensions
+# Comparing the two builds
 
-Same brief, two isolated builds, scored across the things that actually differ. Scores are out of 10 and based on the delivered folders in this repo (features checked against the brief, file/code inspection, and each agent's own verification run, re-checked independently: node --check clean on every JS file, both sites served HTTP 200).
+I should say upfront how this comparison was made, because it is not a lab test. I wrote one brief, gave it to both models word for word, and told each one not to open the other's folder. After they finished I ran a syntax check on every JavaScript file, served both sites, and clicked through the main flows myself: filtering, quick view, size gate, cart, checkout, and the chat agent doing something real. The screenshots in the README come from those clicks.
 
-## 1. Identity
+There is also an unfair bit in how I ran it. DeepSeek's build was slower, so at some point I told it to finish fast and stop polishing. Muse never got that message. I do not think it changed what either site can do, but if you care about build speed, my test will not tell you much.
 
-| Dimension | Muse Ember 1.1 Free (#max) | DeepSeek V4.1 Flash Free (#max) |
+## What both of them got right
+
+Fourteen products each, with category filters, text search, sorting, a size filter, working quick views and a cart that survives a reload. Both checkouts produce a fake order number and clear the bag. Both agents greet you unprompted after a few seconds, understand budget asks like 'under $200', filter the shop from chat, and add a shoe to your cart from inside the conversation. Honestly, the overlap is the story: given the same constraints, two different models converged on almost the same shop.
+
+## Where they differ
+
+| | ORBITSTRIDE (Muse) | KINETIQ (DeepSeek) |
 |---|---|---|
-| Brand | ORBITSTRIDE 2047 | KINETIQ (Sole Labs, Neo-Kyoto) |
-| Tagline | Shoes that think ahead of you | Shoes that wake up with you |
-| Art direction | Acid lime + ink + solar orange, warm off-white | Solstice/lime orb theme, editorial serif + grotesk + mono |
-| Agent | Nova — orb robot, antenna, blink/bob animation | Pip — lime orb, blink/bob, speech bubble |
+| Files | 4 | 10 |
+| Total size | about 103 KB | about 441 KB |
+| External requests | Google Fonts | none |
+| Agent moods | 3 states | 5 states, plus size memory |
 
-## 2. Feature matrix (brief checklist)
+Kinetiq is the more finished object. Its quick view looks like a product page from a real brand, Pip remembers your size, and because the fonts are self-hosted the whole site works offline with nothing fetched. The cost is bulk. There is a lot of CSS in there, and the JavaScript is split across three files totalling roughly 2,400 lines. None of that is bad, it is just more surface for things to break in.
 
-| Brief requirement | Muse | DeepSeek |
-|---|---|---|
-| Sticky glass header, counters | Yes | Yes |
-| Hero with 3D mouse-tilt shoe | Yes + orbit rings/particles | Yes + colourway switching, auto-rotate |
-| Real drop countdown | Yes, persisted across reloads | Yes, persisted, self-renewing |
-| Live activity feed / moving stock | Yes, ticker + rotating stock pill | Yes, live floor feed + stock bar |
-| Shop at least 12 products | Yes, 14 | Yes, 14 |
-| Category / search / sort / size filters | Yes, all | Yes, all (+ header search routed in) |
-| Quick-view: recolour, required size, qty, specs | Yes | Yes (size gate tested with error) |
-| Cart drawer, free-shipping bar, localStorage | Yes | Yes |
-| Mock checkout to order number, cart clears | Yes OS-2047-###### | Yes KQ-2047-##### |
-| Wishlist + counter | Yes | Yes |
-| Tech/Lab section, animated meters | Yes, 4 techs | Yes, 4 techs |
-| Testimonials / newsletter validation | Yes, 3 + validated | Yes, 4 + validated |
-| Toasts, a11y, reduced-motion, responsive | Yes | Yes |
+Orbitstride is the one I would rather inherit. One JavaScript file, one stylesheet, everything in four files. It loses on two specific things: the shoe drawings are simpler and a bit flat next to KINETIQ's, and it loads Google Fonts, so 'works offline' comes with a small asterisk. If I were extending this for a week, starting from Muse's folder would hurt less.
 
-## 3. The cute AI agent, in depth
+## The agents, briefly
 
-| Agent ability | Nova (Muse) | Pip (DeepSeek) |
-|---|---|---|
-| Proactive greeting bubble | Yes, ~3.5 s | Yes |
-| Typing indicator / quick-reply chips | Yes | Yes |
-| Mood states | happy / excited / thinking | 5 moods |
-| Recommend with in-chat product cards | Yes | Yes |
-| Add recommended shoe to cart from chat | Yes | Yes |
-| Filter shop from chat (show me runners) | Yes | Yes |
-| Budget parsing (under $200) | Yes | Yes, budget search |
-| Change hero shoe from chat | Yes, cycles hero | Yes, hero swapping |
-| Guided tour | Yes, scroll tour | Yes, guided tour |
-| Style quiz | Yes, budget to mission to pick | Yes, style quiz |
-| Size memory across the chat | No | **Yes, remembers your size** |
-| Shipping / returns / sizing answers | Yes | Yes, policy answers |
-| Reacts to add-to-cart / checkout / subscribe | Yes | Yes |
+Nova has the cleaner quiz. Budget, then mission, then a pick, and she reacts when you subscribe or check out. Pip has the better memory and, to my eye, the better personality; it also has more ways to be wrong, because it tries to infer what you meant. Both are rule-based, so unusual phrasing gets you a polite fallback from either of them. Neither will surprise you with language understanding, and the brief never asked them to.
 
-Agent depth: **Muse 9/10 · DeepSeek 9.5/10**
+I went back and forth on a winner for a while. If the question is 'which site would I rather show someone', KINETIQ. If the question is 'which folder do I open on Monday morning', ORBITSTRIDE. The repo README says the same thing in fewer words; this file exists so the reasoning is here when I forget why I picked either.
 
-## 4. Engineering
+## Things I do not fully trust about this comparison
 
-| Dimension | Muse Ember | DeepSeek |
-|---|---|---|
-| Files / total size | 4 files · ~103 KB | 10 files · ~441 KB |
-| JS structure | 1 file (app.js, 549 lines per its README) | 3 modules (products.js, art.js, app.js ~1,785 lines) |
-| External requests | Google Fonts only | **None — fonts self-hosted, fully offline** |
-| Maintainability | **10/10 — lean, single-file logic** | 7/10 — richer, heavier, more surface area |
-| Syntax / serving verified | node --check OK · HTTP 200 | node --check OK x3 · HTTP 200 |
+Design is the obvious one. I judged the look from screenshots and the CSS, which is not the same as using both sites cold on a phone for a week. The self-reported test results from each agent also bias the feature claims, though I re-ran the important flows myself. And the scores I gave in earlier drafts of this file were false precision. A 9.5 out of 10 for an agent I used for twenty minutes would have been pretending. I removed them.
 
-Engineering: **Muse 9/10 · DeepSeek 8.5/10** (DeepSeek wins offline purity, Muse wins leanness)
-
-## 5. Verification rigour (self-reported by each agent)
-
-| | Muse | DeepSeek |
-|---|---|---|
-| Automated checks | node --check; headless-browser pass; jsdom re-test of Nova flows; zero JS errors | node --check x3; Chromium end-to-end, every step passed |
-| Bugs found and fixed during test | Timing artefact investigated and explained | Boot crash, feed field mismatch, header-search routing, 15px overflow, runner count — all fixed pre-ship |
-| End-to-end flows proven | filter, quick-view, size gate, cart, checkout, cleared; Nova recommend to add | filters/search/sort/empty-state, size gate, cart ($356, free-ship), checkout, cleared; Pip recommend/add/size-memory/tour/budget |
-
-Verification: **Muse 9/10 · DeepSeek 9.5/10**
-
-## 6. Scorecard
-
-| Category | Muse | DeepSeek |
-|---|---|---|
-| Brief completeness | 10 | 10 |
-| Cute AI agent depth | 9 | **9.5** |
-| Living-store feel | 9.5 | 9.5 |
-| Offline / zero-dependency | 8 | **10** |
-| Code leanness and maintainability | **10** | 7 |
-| Verification rigour | 9 | **9.5** |
-| **Total** | **55.5 / 60** | **55.5 / 60** |
-
-Dead heat on points — the split is philosophical: **DeepSeek shipped the maximal, strictly-offline build; Muse shipped the minimal, elegant one.** If forced to one winner for a real store: KINETIQ, because Pip's size memory + zero external requests matter at scale. If forced to one codebase to build on: ORBITSTRIDE, because 103 KB and 4 files is a gift to the next developer.
-
-## 7. Fairness / method notes
-
-- Neither agent could see the other's folder; briefs were byte-identical apart from the output directory.
-- The screenshots in the README are captures of each finished site (hero view); art direction is judged from the delivered CSS/DOM and each site's own README.
-- Prices, stock, reviews, checkout and order numbers are fictional demo data in both builds.
+Prices, stock levels, reviews and order numbers are invented in both sites. Checkout is a demo with a fake card number. Nothing here connects to a payment processor, a warehouse, or a real shoe.

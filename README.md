@@ -1,115 +1,80 @@
-# Shoe Store — Model vs Model
+# Shoe Store: Model vs Model
 
-Two AI models were given the **identical brief** and built the same thing from scratch, in isolation: a futuristic, *living* shoe store set in 2047, with a cute AI concierge agent that actually helps you shop. This repo is both entries, plus an honest comparison.
+I gave two models the same prompt and kept out of their way. Build a shoe store set in 2047. It has to feel alive, with a countdown, a live feed and shoes you can tilt around. It also needs a cute AI agent floating in the corner who can actually do things in the shop: filter products, recommend a pair, put it in your cart, swap the hero shoe, run a little tour. Fourteen products minimum. No build step, no backend, because I wanted to judge the website, not the plumbing.
 
-> No build step, no backend, no API keys. Plain HTML/CSS/JS. Every shoe is inline SVG art, so both sites render offline.
+Both models worked alone. Neither was allowed to look in the other one's folder. What follows is what each of them shipped, with screenshots I took by clicking through the finished sites myself.
 
-## The brief (identical for both)
-
-Invent a futuristic shoe brand selling shoes of ~2047 (self-lacing, levitating, climate-adaptive, mood-reactive). The store must feel alive: animated hero shoe with mouse tilt, live ticker, drop countdown, marquee, scroll reveals, moving stock. Required: sticky nav · hero · drops with real countdown · shop with at least 12 products · working category filter / search / sort / size filter · quick-view modal (recolourable shoe, required size) · cart drawer with localStorage persistence · mock checkout with order confirmation · wishlist · a cute floating AI agent (chat, quick replies, **real actions**: recommend products in-chat, filter the shop, add to cart, swap the hero shoe, guided tour, style quiz, policy answers) · tech/lab section · testimonials · validated newsletter · responsive + accessible (prefers-reduced-motion, aria labels).
-
-## The entries
-
-| Dimension | Muse Ember | DeepSeek |
+| | Muse Ember 1.1 Free | DeepSeek V4.1 Flash Free |
 |---|---|---|
-| Model | opencode/muse-ember-1.1-free · #max | opencode/deepseek-v4.1-flash-free · #max |
-| Folder | muse-ember/ | deepseek-1017/ |
-| Brand | **ORBITSTRIDE 2047** — Shoes that think ahead of you | **KINETIQ** — Shoes that wake up with you |
-| AI agent | **Nova** — floating orb robot, 3 moods, proactive greeting | **Pip** — lime orb, 5 moods, speech bubble, size memory |
-| Palette | Acid lime + ink black + solar orange on warm off-white | Solstice lime/orb theme (no CDN, no image files) |
-| Products | 14 | 14 |
-| Size | 4 files · ~103 KB | 10 files · ~441 KB (self-hosted fonts incl.) |
-| Fonts | Google Fonts (graceful fallback) | **Self-hosted** — zero external requests |
-| Run | python3 -m http.server 8000 in muse-ember/ | python3 -m http.server 8001 in deepseek-1017/ |
+| Brand in the site | ORBITSTRIDE 2047 | KINETIQ |
+| Agent | Nova | Pip |
+| Files, size | 4 files, about 103 KB | 10 files, about 441 KB |
+| External requests | Google Fonts | none, fonts are in the repo |
 
+My honest first impression: Pip is the better concierge (it remembers your size mid-chat, which Nova does not), and DeepSeek delivered the stricter offline build. Muse delivered the smaller codebase, and if I had to maintain one of these next month I would pick ORBITSTRIDE. Its shoe drawings are plainer, though. KINETIQ's quick view looks better than anything Muse made, and I checked that twice because I wanted it to be wrong.
 
-## Verdict (summary)
-
-**DeepSeek/KINETIQ wins on points; Muse/ORBITSTRIDE wins on elegance.** (Dead heat on raw score — see COMPARISON.md.)
-
-- KINETIQ: deeper agent (Pip remembers your size, budget search, 5 moods), strictly offline (self-hosted fonts), and it bug-hunted during its own Chromium end-to-end pass (fixed a boot crash, feed field mismatch, header-search routing, horizontal overflow).
-- ORBITSTRIDE: the same feature checklist in a quarter of the bytes and 4 clean files — much easier to extend. Only deduction: Google Fonts is an external request.
-- Full breakdown: COMPARISON.md
+One fairness problem with my own test: DeepSeek was taking longer, so I told it to hurry up and wrap up. Muse got a quiet, uninterrupted run. Timing aside, both sites do everything the brief asked for. The longer notes, including where I think each one fell short, are in [COMPARISON.md](COMPARISON.md). I took the numeric scores out of that file. Twenty minutes of clicking is not measuring anything to a half point.
 
 ## Screenshots
 
-Captured from the finished sites: hero, shop floor, quick-view, cart/bag and the AI agent mid-conversation.
+### Muse: ORBITSTRIDE
 
-### Muse Ember — ORBITSTRIDE 2047 (agent: Nova)
+The hero, and the catalogue underneath it. Fourteen shoes, all drawn as inline SVG, so the page works with the network unplugged except for fonts.
 
-Hero:
+![ORBITSTRIDE hero](docs/screenshots/orbitstride-2047.jpg)
 
-![ORBITSTRIDE 2047 hero — Shoes that think ahead of you, with Nova](docs/screenshots/orbitstride-2047.jpg)
+![ORBITSTRIDE shop with 14 shoes and category filters](docs/screenshots/orbitstride-shop.jpg)
 
-Shop — 14 pairs, filters, search, sort:
+Quick view asks for a size before it will add anything, which I tested by trying not to pick one. The cart shot is seconds after adding the AEROLACE X1 in US 9; Nova left that speech bubble about socks from 2048 unprompted, which made me laugh and slightly trust her.
 
-![ORBITSTRIDE shop — Pick your future, 14 of 14 shoes](docs/screenshots/orbitstride-shop.jpg)
+![ORBITSTRIDE quick view for AEROLACE X1](docs/screenshots/orbitstride-quick-view.jpg)
 
-Quick-view — recolour, required size, tech specs:
+![ORBITSTRIDE cart with AEROLACE X1 US 9 and free shipping unlocked](docs/screenshots/orbitstride-cart.jpg)
 
-![ORBITSTRIDE quick-view — AEROLACE X1 with size selector and tech specs](docs/screenshots/orbitstride-quick-view.jpg)
+And Nova doing the actual job: I clicked 'Show me runners' and she filtered the shop from 14 pairs down to 4, then put recommendation cards inside the chat with Add buttons.
 
-Cart — free-shipping bar, qty, Nova reacting:
+![Nova chat filtering the shop to runners with in-chat cards](docs/screenshots/orbitstride-agent.jpg)
 
-![ORBITSTRIDE cart — AEROLACE X1 US 9 in the cart, free shipping unlocked](docs/screenshots/orbitstride-cart.jpg)
+### DeepSeek: KINETIQ
 
-Agent — Nova filters the shop to Runners and recommends in-chat:
+KINETIQ spends its effort where you look first. The hero shoe, the floor, and this quick view are all more polished than Muse's versions. The trade is weight: self-hosted fonts and a bigger stylesheet get you to 441 KB.
 
-![Nova chat — runners recommended in-chat, shop filtered to 4 of 14](docs/screenshots/orbitstride-agent.jpg)
+![KINETIQ hero](docs/screenshots/kinetiq.jpg)
 
-### DeepSeek — KINETIQ (agent: Pip)
+![KINETIQ shop floor with 14 pairs](docs/screenshots/kinetiq-shop.jpg)
 
-Hero:
+![KINETIQ quick view for Aero Loop 01 with colourways and size grid](docs/screenshots/kinetiq-quick-view.jpg)
 
-![KINETIQ hero — Shoes that wake up with you, with Pip](docs/screenshots/kinetiq.jpg)
+The bag already had three items in it when I shot this, leftovers in the browser profile from earlier testing. I left the shot as it was rather than staging a cleaner one. Subtotal is $692 if you are counting.
 
-Shop floor — 14 pairs, categories, live stock:
+![KINETIQ bag drawer with three items and checkout button](docs/screenshots/kinetiq-cart.jpg)
 
-![KINETIQ shop floor — Pick a pair, 14 pairs on the floor](docs/screenshots/kinetiq-shop.jpg)
+Pip, mid-recommendation. It pulled two pairs from the shelf and gave each a View and an Add button right in the chat. Nova does this too, but Pip's extra trick is remembering the size you mentioned earlier in the conversation.
 
-Quick-view — colourways, AI-Fit sizes, specs:
+![Pip chat recommending Gravity Well and Luna Tread in-chat](docs/screenshots/kinetiq-agent.jpg)
 
-![KINETIQ quick-view — Aero Loop 01 with colourways and size grid](docs/screenshots/kinetiq-quick-view.jpg)
+## Run it yourself
 
-Bag — free orbital shipping, qty steppers:
+```bash
+git clone https://github.com/krshforever/model-vs-model.git
+cd model-vs-model/muse-ember && python3 -m http.server 8000
+# second terminal:
+cd model-vs-model/deepseek-1017 && python3 -m http.server 8001
+```
 
-![KINETIQ bag — Your bag with items, subtotal and checkout](docs/screenshots/kinetiq-cart.jpg)
+Then open http://localhost:8000 and http://localhost:8001. To open either one on your phone, start the server with `--bind 0.0.0.0` and use your machine's LAN address (printed by `hostname -I`) in the phone browser instead of localhost. The sites are plain HTML, CSS and JS. There is nothing to install.
 
-Agent — Pip recommends pairs in-chat with View/Add:
+Each folder has its own README with the site's feature list and the agent commands worth trying. The short version: open the chat, ask for runners under a price, and add the recommendation without touching the shop grid. That was the whole point of the exercise and both agents pass it.
 
-![Pip chat — Gravity Well and Luna Tread recommended in-chat](docs/screenshots/kinetiq-agent.jpg)
+## What is in here
 
-## Run both (side by side)
+```text
+muse-ember/        Muse entry: index.html, styles.css, app.js
+deepseek-1017/     DeepSeek entry: index.html, css/, js/, assets/fonts/
+docs/screenshots/  the ten shots above
+COMPARISON.md      my longer notes on both builds
+```
 
-    git clone https://github.com/krshforever/model-vs-model.git
-    cd model-vs-model/muse-ember    && python3 -m http.server 8000   # http://localhost:8000
-    cd ../deepseek-1017                        && python3 -m http.server 8001   # http://localhost:8001
+No real shop exists behind any of this. Checkout, orders and stock counts are demos with invented numbers, and both agents are rule-based scripts, not language models. That was the deal in the brief: no API keys, everything runs locally.
 
-### On your phone (same Wi-Fi / LAN)
-
-Bind to all interfaces and use this machine's LAN IP (find it with hostname -I):
-
-    python3 -m http.server 8000 --bind 0.0.0.0   # in muse-ember/
-    python3 -m http.server 8001 --bind 0.0.0.0   # in deepseek-1017/
-    # phone browser -> http://<LAN-IP>:8000  and  http://<LAN-IP>:8001
-
-## Repo layout
-
-    .
-    ├── README.md          (you are here)
-    ├── COMPARISON.md      (multi-model, multi-dimension scorecard)
-    ├── docs/screenshots/  hero captures of both finished sites
-    ├── muse-ember/        Muse Ember 1.1 Free entry (ORBITSTRIDE / Nova)
-    │   └── index.html · styles.css · app.js · README.md
-    └── deepseek-1017/     DeepSeek V4.1 Flash Free entry (KINETIQ / Pip)
-        ├── index.html · favicon.svg · README.md
-        ├── css/           styles.css + fonts.css
-        ├── js/            products.js · art.js · app.js
-        └── assets/fonts/  self-hosted woff2 (Archivo, Instrument Serif, JetBrains Mono)
-
-## Known limitations (both)
-
-- Checkout, newsletter and orders are front-end demos — no payment, no server.
-- The AI agents are rule-based JS concierges (no LLM API key by design); Pip/Nova match common phrasings and quick-reply chips, with friendly fallbacks.
-- Stock counts and the live purchase feed are simulated fixtures.
-- KINETIQ's fonts are SIL Open Font License families (Archivo / Instrument Serif / JetBrains Mono) self-hosted as woff2.
+I have not added a license file yet. Treat the code as look-and-run for now, and ask me before reusing it. The fonts in the DeepSeek folder are SIL Open Font License families (Archivo, Instrument Serif, JetBrains Mono) shipped as woff2.
